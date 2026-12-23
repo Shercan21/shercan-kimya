@@ -1,47 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SHERCAN Kimya</title>
-<meta name="description" content="9, 10 ve 11. sınıf kimya: SHERCAN soru bankası testleri ve konu anlatımı. Her sorunun çözümü hemen altında.">
-<meta name="theme-color" content="#101A3D">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SHERCAN">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/ikon-64.png">
-<link rel="apple-touch-icon" href="icons/ikon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHERCAN Kimya artık Kimya Koçum'da</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kimyakocum.com.tr/">
+<meta http-equiv="refresh" content="3;url=https://kimyakocum.com.tr/">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#f6f3ff;color:#2d1b69;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:420px}h1{font-size:1.4rem;margin:0 0 .6rem}p{line-height:1.5;margin:.4rem 0}
+a.btn{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:12px;background:#6d28d9;color:#fff;font-weight:700;text-decoration:none}
+</style>
 </head>
 <body>
-
-<div id="acilis" aria-hidden="true">
-  <img src="icons/neon.webp" alt="" width="240" height="360">
-</div>
-
-<header class="ust">
-  <a class="marka" href="#/" aria-label="SHERCAN ana sayfa">
-    <img src="icons/atom.webp" alt="" width="34" height="34">
-    <span>SHERCAN</span>
-  </a>
-  <nav class="sinif-sec" id="sinif-sec" aria-label="Sınıf seçimi"></nav>
-</header>
-
-<main id="ekran" tabindex="-1"></main>
-
-<div class="kur gizli" id="kur">
-  <span>SHERCAN'ı ana ekrana ekle, internet olmadan da çalışsın.</span>
-  <button id="kur-evet">Ekle</button>
-  <button id="kur-hayir" aria-label="Kapat">✕</button>
-</div>
-
-<script>window.goatcounter = { no_onload: true };</script>
-<script data-goatcounter="https://shercankimya.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="window.sayacHazir && window.sayacHazir()"></script>
-<script src="app.js"></script>
+<main>
+<h1>SHERCAN Kimya artık Kimya Koçum'da 🎉</h1>
+<p>Konu anlatımları, testler, yazılı senaryoları ve çözüm videoları artık tek yerde.</p>
+<p>Birkaç saniye içinde yönlendiriliyorsun…</p>
+<a class="btn" href="https://kimyakocum.com.tr/">Kimya Koçum'a git</a>
+</main>
+<script>
+// Eski uygulamanın önbelleğini ve service worker'ını temizle, sonra yönlendir.
+(function () {
+  var hedef = 'https://kimyakocum.com.tr/';
+  var temiz = [];
+  try {
+    if ('serviceWorker' in navigator) temiz.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }));
+    if (window.caches) temiz.push(caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }));
+  } catch (e) {}
+  var git = function () { location.replace(hedef); };
+  Promise.all(temiz).then(git, git);
+  setTimeout(git, 1500);
+})();
+</script>
 </body>
 </html>

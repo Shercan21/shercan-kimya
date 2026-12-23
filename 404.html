@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHERCAN Kimya artık Kimya Koçum'da</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kimyakocum.com.tr/">
+<meta http-equiv="refresh" content="3;url=https://kimyakocum.com.tr/">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#f6f3ff;color:#2d1b69;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:420px}h1{font-size:1.4rem;margin:0 0 .6rem}p{line-height:1.5;margin:.4rem 0}
+a.btn{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:12px;background:#6d28d9;color:#fff;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>SHERCAN Kimya artık Kimya Koçum'da 🎉</h1>
+<p>Konu anlatımları, testler, yazılı senaryoları ve çözüm videoları artık tek yerde.</p>
+<p>Birkaç saniye içinde yönlendiriliyorsun…</p>
+<a class="btn" href="https://kimyakocum.com.tr/">Kimya Koçum'a git</a>
+</main>
+<script>
+// Eski uygulamanın önbelleğini ve service worker'ını temizle, sonra yönlendir.
+(function () {
+  var hedef = 'https://kimyakocum.com.tr/';
+  var temiz = [];
+  try {
+    if ('serviceWorker' in navigator) temiz.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }));
+    if (window.caches) temiz.push(caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }));
+  } catch (e) {}
+  var git = function () { location.replace(hedef); };
+  Promise.all(temiz).then(git, git);
+  setTimeout(git, 1500);
+})();
+</script>
+</body>
+</html>
